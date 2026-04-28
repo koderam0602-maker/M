@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ミッキー誕生</title>
+
+<style>
+body{margin:0;background:#000;color:#fff;overflow:hidden;}
+.scene{position:absolute;inset:0;opacity:0;}
+.scene.active{opacity:1;transition:1.5s;}
+img{width:100%;height:100%;object-fit:cover;position:absolute;}
+.text{position:absolute;bottom:15%;width:100%;text-align:center;}
+.text h2,.text p{opacity:0;transform:translateY(20px);}
+.scene.active h2{animation:fadeUp 1s forwards 1s;}
+.scene.active p{animation:fadeUp 1s forwards 2s;}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+.shot2{opacity:0;}
+.scene.active .shot1{animation:fadeOut 6s forwards;}
+.scene.active .shot2{animation:fadeIn 6s forwards 3s;}
+@keyframes fadeOut{to{opacity:0;}}
+@keyframes fadeIn{to{opacity:1;}}
+.finale{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;opacity:0;}
+.finale.active{opacity:1;transition:2s;}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+  <img class="shot1" src="scene1.jpg">
+  <img class="shot2" src="scene2.jpg">
+  <div class="text">
+    <h2>その夜、すべてが変わった</h2>
+    <p>ひとつのスケッチが、夢を生んだ</p>
+  </div>
+</div>
+
+<div class="finale">
+  <h2>夢はここから始まった</h2>
+</div>
+
+<script>
+const scene=document.querySelector(".scene");
+const finale=document.querySelector(".finale");
+
+setTimeout(()=>{
+  scene.classList.add("active");
+
+  setTimeout(()=>{
+    scene.style.opacity=0;
+    setTimeout(()=>{
+      finale.classList.add("active");
+    },1200);
+  },6000);
+
+},1000);
+</script>
+
+</body>
+</html>
